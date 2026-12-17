@@ -65,7 +65,7 @@ Next.js 16 の `proxy.ts` は Node.js ランタイムで動く。OpenNext は 1.
 | 箇所 | 理由 |
 |---|---|
 | `lib/books/google-cover.ts` の `node:crypto`（`createHash`） | `nodejs_compat` で使える |
-| `app/opengraph-image.tsx` / `app/apple-icon.tsx` の `next/og` | OpenNext で動く。今はどれも静的に生成される |
+| `app/opengraph-image.tsx` の `next/og` | ビルド時に `app/apple-icon.png` を読み込んで静的に生成する |
 | 書影の表示（`components/books/book-cover.tsx`） | `next/image` ではなく `<img>` なので、Cloudflare Images は要らない |
 | `export const runtime = "edge"` | 使っていない（OpenNext は Edge ランタイムのルートに対応していない） |
 | 外部 API（Google Books・OpenBD・楽天・NDL）と Supabase への通信 | どれも `fetch` なので Workers から呼べる |
